@@ -1,108 +1,93 @@
 # MyFinance
 
-App de controle financeiro pessoal para **Linux**, distribuído como **AppImage**. Os dados
+App de controle financeiro pessoal para **Windows** e **Linux**. Os dados
 ficam apenas no seu computador: não há conta, servidor próprio, sincronização ou telemetria.
-A única consulta de rede é a verificação de atualizações sob demanda.
+
+[Baixar a versão mais recente](https://github.com/coluce/myfinance/releases/latest) ·
+[Conhecer o site](https://coluce.github.io/myfinance/)
+
+![Visão geral do MyFinance, com receitas, despesas, saldo do mês e gastos por categoria](img/screenshot.png)
+
+*Captura da versão 1.2.0 com os dados de exemplo do próprio aplicativo.*
+
+## O que ele faz
 
 - Painel do mês com saldo, receitas, despesas, tendência e gasto por categoria.
 - Movimentações e orçamentos mensais por categoria.
 - Importação e exportação CSV.
-- Backup completo em JSON: manual no navegador/desktop e automático no desktop, em uma pasta escolhida (inclusive uma pasta sincronizada com a nuvem).
+- Backup completo em JSON: manual ou automático, em uma pasta escolhida (inclusive uma pasta sincronizada com a nuvem).
 - Tour de boas-vindas na primeira abertura, explicando as telas e o backup, com opção de reabrir em Ajustes. Após limpar os dados locais, o tour volta a aparecer.
-- Aba **Sobre** com versão, plataforma, armazenamento, links do site/repositório e verificação de atualizações sob demanda.
+- Aba **Sobre** com versão, plataforma, armazenamento, links do site e das versões publicadas e verificação de atualizações sob demanda.
 - Tema claro e escuro, seguindo (e memorizando) a sua escolha.
 - Sons discretos na navegação e nas ações principais, sintetizados, ligados por padrão e com opção de desligar em Ajustes.
 - Funciona offline depois de baixado; só a verificação de atualizações usa a internet, quando você pede.
 
-## Baixar
+## Instalação
 
-A versão pronta está em [Releases](https://github.com/coluce/myfinance/releases).
+Os arquivos estão em [Releases](https://github.com/coluce/myfinance/releases/latest). Os comandos
+e nomes desta página são da versão 1.2.0; se baixar outra, troque o número.
 
-```bash
-chmod +x MyFinance-1.1.0-x86_64.AppImage
-./MyFinance-1.1.0-x86_64.AppImage
-```
+### Windows
 
-Requisitos: Linux x86_64 com glibc 2.39+. Em algumas distribuições é preciso ter
-`libfuse2` (`libfuse2t64` no Ubuntu 24.04+); sem ele, use
-`./MyFinance-1.1.0-x86_64.AppImage --appimage-extract-and-run`.
+Baixe e execute o `MyFinance-Setup-1.2.0-x64.exe`. Ele instala só para o seu usuário, sem pedir
+administrador. O arquivo não tem assinatura digital: se o Windows mostrar um aviso, clique em
+**Mais informações** e em **Executar assim mesmo**.
 
-### Ícone na barra de tarefas (GNOME/Wayland)
+**Requisitos:** Windows de 64 bits. O instalador tem cerca de 115 MB.
 
-Abrir o AppImage diretamente não registra um atalho no sistema. No GNOME, a janela fica
-sem associação e mostra o ícone genérico na barra de tarefas (o ícone do explorador de
-arquivos vem embutido no AppImage e não muda isso). A partir do repositório, rode uma vez:
+### Linux
+
+Baixe o arquivo `.AppImage`. Na pasta do download, dê permissão de execução e abra:
 
 ```bash
-./app/desktop/install-desktop-entry.sh /caminho/para/MyFinance-1.1.0-x86_64.AppImage
+chmod +x MyFinance-1.2.0-x86_64.AppImage
+./MyFinance-1.2.0-x86_64.AppImage
 ```
 
-Sem argumento, o script usa o AppImage mais recente em `app/desktop/release/`. Ele cria
-`~/.local/share/applications/myfinance.desktop`, instala os ícones em
-`~/.local/share/icons/hicolor/` e não usa `sudo`. Se mover o AppImage, rode de novo;
-para desfazer, use `--remove`. Alternativa: usar o AppImageLauncher.
+**Requisitos:** Linux x86_64. Testado no Ubuntu 24.04 (glibc 2.39). O arquivo tem cerca de 126 MB.
 
-## Desenvolvimento
-
-O app é feito em React Native Web (Expo) e o AppImage empacota esse build dentro de um shell
-Electron. Pré-requisitos: Node 20+, pnpm 9 e ~2 GB de RAM livre.
+O AppImage precisa do FUSE 2: pacote `libfuse2t64` no Ubuntu 24.04 ou mais novo e `libfuse2` em
+versões anteriores. Sem ele, use:
 
 ```bash
-cd app
-pnpm install
-
-pnpm dev          # Expo web em http://localhost:8081 (desenvolvimento)
-pnpm check        # tsc --noEmit
-pnpm lint         # expo lint
-pnpm test         # testes de versão/onboarding (Node 24; type stripping)
+./MyFinance-1.2.0-x86_64.AppImage --appimage-extract-and-run
 ```
 
-Para gerar o AppImage:
+#### Atalho no menu e ícone na barra de tarefas (opcional)
+
+Abrir o AppImage diretamente não cria um atalho no sistema e, no GNOME, a janela pode aparecer
+com um ícone genérico. Para registrar o aplicativo só para o seu usuário, sem `sudo`, com o
+FUSE 2 instalado, rode na pasta do download:
 
 ```bash
-./scripts/build-appimage.sh
-# saída: dist/MyFinance-1.1.0-x86_64.AppImage
-# e app/desktop/release/MyFinance-1.1.0-x86_64.AppImage
+mkdir -p ~/Applications ~/.local/share/applications ~/.local/share/icons/hicolor/512x512/apps
+mv MyFinance-1.2.0-x86_64.AppImage ~/Applications/MyFinance.AppImage
+chmod +x ~/Applications/MyFinance.AppImage
+
+# copia o ícone que já vem dentro do AppImage
+cd "$(mktemp -d)"
+~/Applications/MyFinance.AppImage --appimage-extract usr/share/icons/hicolor/512x512/apps/myfinance.png
+cp squashfs-root/usr/share/icons/hicolor/512x512/apps/myfinance.png ~/.local/share/icons/hicolor/512x512/apps/
+
+cat > ~/.local/share/applications/myfinance.desktop <<EOF
+[Desktop Entry]
+Type=Application
+Name=MyFinance
+Comment=Controle financeiro pessoal
+Exec="$HOME/Applications/MyFinance.AppImage" %U
+Icon=myfinance
+Terminal=false
+Categories=Office;Finance;
+StartupWMClass=myfinance
+EOF
 ```
 
-O script gera o build web, sincroniza o renderer, empacota com o
-`electron-builder` e copia o AppImage para `dist/` (ignorado pelo Git). Para
-escolher outro destino, use `--out PASTA`.
-
-Passos manuais equivalentes:
-
-```bash
-cd app
-pnpm build:web        # expo export -p web --output-dir web-build
-pnpm desktop:sync     # copia o build para desktop/renderer
-npm --prefix desktop install
-npm --prefix desktop run pack
-```
-
-Guia detalhado, portas, problemas comuns e decisões de arquitetura:
-[`doc/execucao.md`](doc/execucao.md) e
-[`doc/analises/2026-11-07-appimage-orcar.md`](doc/analises/2026-11-07-appimage-orcar.md).
-
-## Estrutura do repositório
-
-```text
-.
-├── index.html          # landing page publicada no GitHub Pages
-├── img/                # ícone, favicon e screenshot usados na landing
-├── app/                # app Expo (React Native Web) + shell desktop
-│   ├── app/            # rotas (abas: visão geral, movimentações, orçamentos, ajustes, sobre)
-│   ├── components/     # componentes de UI
-│   ├── lib/            # estado, persistência local (localStorage), tema
-│   ├── desktop/        # Electron + electron-builder (gera o AppImage)
-│   └── assets/         # ícones
-├── scripts/            # script único de build do AppImage
-├── doc/                # documentação obrigatória (ver AGENTS.md)
-└── AGENTS.md           # regras para pessoas e agentes de IA
-```
+Para desfazer o atalho, apague `~/.local/share/applications/myfinance.desktop` e
+`~/.local/share/icons/hicolor/512x512/apps/myfinance.png`. Seus dados não são afetados.
 
 ## Dados e privacidade
 
-- Os dados ficam em `~/.config/myfinance/` (armazenamento local do Chromium), em uma base
+- Os dados ficam em `%APPDATA%\myfinance` no Windows e em `~/.config/myfinance/` no Linux (armazenamento local do Chromium), em uma base
   LevelDB — não em um arquivo JSON simples. Na primeira abertura após a renomeação, o
   perfil antigo de `~/.config/orcar/` é migrado automaticamente; feche o app antigo antes.
 - A chave interna `orcar-budget-v1` e a origem `app://orcar` são mantidas como legado para
@@ -113,39 +98,20 @@ Guia detalhado, portas, problemas comuns e decisões de arquitetura:
   90 arquivos). O CSV continua disponível para planilhas. O app não envia nada para a
   nuvem: se a pasta escolhida for sincronizada, quem envia é o cliente de sincronização.
 - O backup também é texto puro; use uma pasta segura.
-- O app não faz chamadas automáticas para servidores. A verificação de atualizações, na aba
-  Sobre, consulta a API pública do GitHub somente quando você clica; nenhum dado financeiro
-  é enviado (o GitHub recebe a requisição como qualquer acesso à internet).
+- **Uso de rede:** a verificação de atualizações, na aba Sobre, consulta a API pública do GitHub
+  somente quando você clica, sem enviar dados financeiros. Até a versão 1.1.1, o aplicativo também
+  baixava um dicionário ortográfico do Google ao abrir; a 1.2.0 não faz mais isso.
 
-## Site (GitHub Pages)
+## Sobre este repositório
 
-A raiz do repositório é publicada como página estática: `index.html` descreve o projeto e
-aponta para o Release mais recente. Não há build nem JavaScript nessa página.
+O aplicativo é feito em React Native Web (Expo) e empacotado com Electron. Este repositório
+reúne a página do projeto e as versões publicadas; o código-fonte do aplicativo não está aqui.
 
-## Segurança
-
-- **Análise de segurança (2026-11-07):**
-  [`doc/seguranca/2026-11-07-analise-de-seguranca.md`](doc/seguranca/2026-11-07-analise-de-seguranca.md)
-- **Verificação de atualizações (2026-11-10):**
-  [`doc/seguranca/2026-11-10-verificacao-atualizacoes.md`](doc/seguranca/2026-11-10-verificacao-atualizacoes.md)
-- Nenhum código injetado, backdoor ou exfiltração foi encontrado.
-- O backend herdado do template (Express/tRPC/OAuth/MySQL) foi **removido** do repositório;
-  os achados que dependiam dele (A1, A3, B3, B4) deixaram de existir com a remoção.
-- Regra permanente: nunca commitar segredos (`.env`, chaves, tokens).
-
-## Documentação
-
-- Regra obrigatória: **toda mudança precisa de registro em [`doc/`](doc/README.md)** —
-  veja [`AGENTS.md`](AGENTS.md).
-- Índice geral: [`doc/README.md`](doc/README.md).
-- Registros de mudança: [`doc/mudancas/`](doc/mudancas/README.md).
-
-## Contribuindo
-
-1. Leia o `AGENTS.md`.
-2. Apresente o plano e aguarde aprovação (Regra número 2).
-3. Faça a alteração e crie o registro em `doc/` na mesma entrega.
-4. Confira que nenhum segredo entrou no diff.
+```text
+.
+├── index.html          # página do projeto, publicada no GitHub Pages
+└── img/                # ícone, favicon e captura de tela
+```
 
 ## Licença
 
