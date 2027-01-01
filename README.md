@@ -1,6 +1,6 @@
 # MyFinance
 
-App de controle financeiro pessoal para **Linux**, distribuído como **AppImage**. Os dados
+App de controle financeiro pessoal para **Windows** e **Linux**. Os dados
 ficam apenas no seu computador: não há conta, servidor próprio, sincronização ou telemetria.
 
 [Baixar a versão mais recente](https://github.com/coluce/myfinance/releases/latest) ·
@@ -8,7 +8,7 @@ ficam apenas no seu computador: não há conta, servidor próprio, sincronizaç�
 
 ![Visão geral do MyFinance, com receitas, despesas, saldo do mês e gastos por categoria](img/screenshot.png)
 
-*Captura da versão 1.1.1 com os dados de exemplo do próprio aplicativo.*
+*Captura da versão 1.2.0 com os dados de exemplo do próprio aplicativo.*
 
 ## O que ele faz
 
@@ -20,20 +20,29 @@ ficam apenas no seu computador: não há conta, servidor próprio, sincronizaç�
 - Aba **Sobre** com versão, plataforma, armazenamento, links do site e das versões publicadas e verificação de atualizações sob demanda.
 - Tema claro e escuro, seguindo (e memorizando) a sua escolha.
 - Sons discretos na navegação e nas ações principais, sintetizados, ligados por padrão e com opção de desligar em Ajustes.
-- Funciona offline depois de baixado (veja [Dados e privacidade](#dados-e-privacidade) sobre o uso de rede).
+- Funciona offline depois de baixado; só a verificação de atualizações usa a internet, quando você pede.
 
 ## Instalação
 
-Baixe o arquivo `.AppImage` em
-[Releases](https://github.com/coluce/myfinance/releases/latest). Na pasta do download, dê
-permissão de execução e abra:
+Os arquivos estão em [Releases](https://github.com/coluce/myfinance/releases/latest). Os comandos
+e nomes desta página são da versão 1.2.0; se baixar outra, troque o número.
+
+### Windows
+
+Baixe e execute o `MyFinance-Setup-1.2.0-x64.exe`. Ele instala só para o seu usuário, sem pedir
+administrador. O arquivo não tem assinatura digital: se o Windows mostrar um aviso, clique em
+**Mais informações** e em **Executar assim mesmo**.
+
+**Requisitos:** Windows de 64 bits. O instalador tem cerca de 115 MB.
+
+### Linux
+
+Baixe o arquivo `.AppImage`. Na pasta do download, dê permissão de execução e abra:
 
 ```bash
-chmod +x MyFinance-1.1.1-x86_64.AppImage
-./MyFinance-1.1.1-x86_64.AppImage
+chmod +x MyFinance-1.2.0-x86_64.AppImage
+./MyFinance-1.2.0-x86_64.AppImage
 ```
-
-Os comandos desta página usam a versão 1.1.1; se baixar outra, troque o número no nome do arquivo.
 
 **Requisitos:** Linux x86_64. Testado no Ubuntu 24.04 (glibc 2.39). O arquivo tem cerca de 126 MB.
 
@@ -41,10 +50,10 @@ O AppImage precisa do FUSE 2: pacote `libfuse2t64` no Ubuntu 24.04 ou mais novo 
 versões anteriores. Sem ele, use:
 
 ```bash
-./MyFinance-1.1.1-x86_64.AppImage --appimage-extract-and-run
+./MyFinance-1.2.0-x86_64.AppImage --appimage-extract-and-run
 ```
 
-### Atalho no menu e ícone na barra de tarefas (opcional)
+#### Atalho no menu e ícone na barra de tarefas (opcional)
 
 Abrir o AppImage diretamente não cria um atalho no sistema e, no GNOME, a janela pode aparecer
 com um ícone genérico. Para registrar o aplicativo só para o seu usuário, sem `sudo`, com o
@@ -52,7 +61,7 @@ FUSE 2 instalado, rode na pasta do download:
 
 ```bash
 mkdir -p ~/Applications ~/.local/share/applications ~/.local/share/icons/hicolor/512x512/apps
-mv MyFinance-1.1.1-x86_64.AppImage ~/Applications/MyFinance.AppImage
+mv MyFinance-1.2.0-x86_64.AppImage ~/Applications/MyFinance.AppImage
 chmod +x ~/Applications/MyFinance.AppImage
 
 # copia o ícone que já vem dentro do AppImage
@@ -78,7 +87,7 @@ Para desfazer o atalho, apague `~/.local/share/applications/myfinance.desktop` e
 
 ## Dados e privacidade
 
-- Os dados ficam em `~/.config/myfinance/` (armazenamento local do Chromium), em uma base
+- Os dados ficam em `%APPDATA%\myfinance` no Windows e em `~/.config/myfinance/` no Linux (armazenamento local do Chromium), em uma base
   LevelDB — não em um arquivo JSON simples. Na primeira abertura após a renomeação, o
   perfil antigo de `~/.config/orcar/` é migrado automaticamente; feche o app antigo antes.
 - A chave interna `orcar-budget-v1` e a origem `app://orcar` são mantidas como legado para
@@ -90,9 +99,8 @@ Para desfazer o atalho, apague `~/.local/share/applications/myfinance.desktop` e
   nuvem: se a pasta escolhida for sincronizada, quem envia é o cliente de sincronização.
 - O backup também é texto puro; use uma pasta segura.
 - **Uso de rede:** a verificação de atualizações, na aba Sobre, consulta a API pública do GitHub
-  somente quando você clica. Além disso, na versão 1.1.1 o Electron, base do aplicativo, pode
-  baixar sozinho um dicionário ortográfico de um servidor do Google ao abrir. Nenhuma das duas
-  requisições inclui seus dados financeiros.
+  somente quando você clica, sem enviar dados financeiros. Até a versão 1.1.1, o aplicativo também
+  baixava um dicionário ortográfico do Google ao abrir; a 1.2.0 não faz mais isso.
 
 ## Sobre este repositório
 

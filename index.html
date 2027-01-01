@@ -6,7 +6,7 @@
     <title>MyFinance — finanças pessoais no seu computador</title>
     <meta
       name="description"
-      content="MyFinance é um app de controle financeiro pessoal para Linux, distribuído como AppImage. Os dados ficam só no seu computador: sem conta, sem servidor, sem sincronização."
+      content="MyFinance é um app de controle financeiro pessoal para Windows e Linux. Os dados ficam só no seu computador: sem conta, sem servidor, sem sincronização."
     />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="img/favicon.png" />
@@ -283,7 +283,7 @@
     <main>
       <div class="wrap">
         <section class="hero" style="border-top: 0">
-          <p class="eyebrow">AppImage para Linux</p>
+          <p class="eyebrow">Para Windows e Linux</p>
           <h1>Seu dinheiro no seu computador — e em nenhum outro lugar.</h1>
           <p class="lede">
             O MyFinance é um app de controle financeiro pessoal que guarda tudo no próprio disco.
@@ -292,7 +292,7 @@
           </p>
           <div class="actions">
             <a class="btn primary" href="https://github.com/coluce/myfinance/releases/latest">
-              Baixar o AppImage
+              Baixar o MyFinance
             </a>
           </div>
           <figure>
@@ -340,15 +340,22 @@
 
         <section id="instalacao">
           <h2>Instalação</h2>
-          <p>Um arquivo só. Baixe o AppImage da última versão, dê permissão de execução e abra.</p>
-          <pre><code>chmod +x MyFinance-1.1.1-x86_64.AppImage
-./MyFinance-1.1.1-x86_64.AppImage</code></pre>
+          <h3>Windows</h3>
+          <p>Baixe e execute o <code>MyFinance-Setup-1.2.0-x64.exe</code>. Ele instala só para o seu usuário, sem pedir administrador.</p>
+          <ul class="notes">
+            <li>Windows de 64 bits. O instalador tem cerca de 115 MB.</li>
+            <li>O arquivo não tem assinatura digital. Se o Windows mostrar um aviso, clique em “Mais informações” e em “Executar assim mesmo”.</li>
+          </ul>
+          <h3>Linux</h3>
+          <p>Um arquivo só. Baixe o AppImage, dê permissão de execução e abra.</p>
+          <pre><code>chmod +x MyFinance-1.2.0-x86_64.AppImage
+./MyFinance-1.2.0-x86_64.AppImage</code></pre>
           <ul class="notes">
             <li>Linux x86_64. Testado no Ubuntu 24.04 (glibc 2.39).</li>
             <li>
               Em algumas distribuições é preciso instalar o FUSE 2 (<code>libfuse2</code> /
               <code>libfuse2t64</code>). Sem ele, rode
-              <code>./MyFinance-1.1.1-x86_64.AppImage --appimage-extract-and-run</code>.
+              <code>./MyFinance-1.2.0-x86_64.AppImage --appimage-extract-and-run</code>.
             </li>
             <li>O arquivo tem cerca de 126 MB e não precisa de instalação: é só executar.</li>
           </ul>
@@ -356,9 +363,9 @@
 
         <section id="privacidade">
           <h2>Privacidade</h2>
-          <p>Não existe conta nem telemetria. A verificação de atualizações, na aba Sobre, consulta a API pública do GitHub só quando você clica. Na versão 1.1.1, o Electron, base do app, também pode baixar sozinho um dicionário ortográfico do Google ao abrir. Nenhuma das duas requisições envia dados financeiros.</p>
+          <p>Não existe conta nem telemetria. A verificação de atualizações, na aba Sobre, consulta a API pública do GitHub só quando você clica. Ela não envia dados financeiros.</p>
           <ul class="notes">
-            <li>Os dados ficam em <code>~/.config/myfinance/</code>, no armazenamento local do próprio app.</li>
+            <li>Os dados ficam em <code>%APPDATA%\myfinance</code> no Windows e em <code>~/.config/myfinance/</code> no Linux, no armazenamento local do próprio app.</li>
             <li>
               Eles <strong>não</strong> são criptografados: quem tiver acesso à sua pasta de usuário consegue lê-los.
             </li>
